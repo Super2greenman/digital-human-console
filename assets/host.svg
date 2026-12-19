@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="960" viewBox="0 0 540 960">
+<title>云动 · 虚拟主播示意形象</title>
+<defs>
+<linearGradient id="studio" x2=".45" y2="1"><stop stop-color="#18294c"/><stop offset=".6" stop-color="#37679b"/><stop offset="1" stop-color="#152741"/></linearGradient>
+<linearGradient id="shell" x2=".3" y2="1"><stop stop-color="#fafeff"/><stop offset="1" stop-color="#8fb9e0"/></linearGradient>
+</defs>
+<rect width="540" height="960" fill="url(#studio)"/>
+<circle cx="270" cy="412" r="234" fill="#69eeff" opacity=".11"/>
+<circle cx="270" cy="412" r="203" stroke="#9cffff" stroke-width="2" fill="none" opacity=".4"/>
+<g fill="url(#shell)">
+<rect x="260" y="216" width="20" height="100" rx="10"/><circle cx="270" cy="216" r="22" fill="#79fff1"/>
+<rect x="90" y="357" width="360" height="105" rx="40"/>
+<rect x="115" y="280" width="310" height="245" rx="115"/>
+<rect x="140" y="321" width="260" height="166" rx="82" fill="#0b2546"/>
+<path d="M113 805v-82q0-178 157-178t157 178v82z"/>
+</g>
+<g stroke="#7dfff1" stroke-width="18" stroke-linecap="round" fill="none"><path d="M206 379v29m128-29v29"/><path stroke-width="9" d="M247 432q23 22 46 0"/></g>
+<rect x="172" y="612" width="196" height="78" fill="#1a3858" rx="39"/>
+<path d="M209 651h18l9-15 13 33 17-49 14 57 13-37 10 11h28" stroke="#75f4eb" fill="none" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 765h540v195H0z" fill="#10223d"/><path d="M0 765h540" stroke="#74e9f2" stroke-width="6"/>
+</svg>

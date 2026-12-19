@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>云动 · 数字人直播控制台</title>
+<link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ 顶栏 ============ -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">云</div>
+      <div class="brand-text">
+        <b>云动</b><span>数字人直播控制台</span>
+      </div>
+      <span class="tag-demo">DEMO · 本地模拟</span>
+      <span class="api-state" id="apiState" title="本地后端连接状态"><i></i><span>连接中</span></span>
+    </div>
+
+    <div class="topbar-center">
+      <div class="session">
+        <span class="session-dot"></span>
+        <span>方案：文创好物 · 无人直播</span>
+        <span class="sep">/</span>
+        <span class="mono">m01-3.1</span>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="chip-metric" id="gpuChip" title="本地推理算力占用">
+        <span class="lbl">算力</span>
+        <div class="meter"><i id="gpuBar" style="width:38%"></i></div>
+        <span class="mono" id="gpuVal">38%</span>
+      </div>
+      <div class="chip-metric" id="netChip">
+        <span class="lbl">网络</span><span class="mono ok" id="netVal">28ms</span>
+      </div>
+      <button class="icon-btn" id="btnAbout" title="关于本 Demo">?</button>
+      <div class="avatar-mini"><img src="assets/host.svg" alt="操作员" /></div>
+    </div>
+  </header>
+
+  <div class="body">
+    <!-- ============ 左侧导航 ============ -->
+    <nav class="rail" id="nav">
+      <button class="nav-item active" data-view="console">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
+        <span>开播控制台</span>
+      </button>
+      <button class="nav-item" data-view="avatar">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.6-3.6 3.6-5.6 7.5-5.6s6.9 2 7.5 5.6"/></svg>
+        <span>数字人模特</span>
+      </button>
+      <button class="nav-item" data-view="voice">
+        <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
+        <span>声音工坊</span>
+      </button>
+      <button class="nav-item" data-view="script">
+        <svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h10M4 19h7"/></svg>
+        <span>话术库</span>
+      </button>
+      <button class="nav-item" data-view="kb">
+        <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M9 8h6M9 12h4"/></svg>
+        <span>知识库</span>
+      </button>
+      <button class="nav-item" data-view="goods">
+        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span>商品橱窗</span>
+      </button>
+      <button class="nav-item" data-view="data">
+        <svg viewBox="0 0 24 24"><path d="M4 20V9M10 20V4M16 20v-7M22 20H2"/></svg>
+        <span>数据分析</span>
+      </button>
+      <div class="rail-spacer"></div>
+      <button class="nav-item" data-view="settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.5-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4z"/></svg>
+        <span>设置</span>
+      </button>
+    </nav>
+
+    <!-- ============ 主区域 ============ -->
+    <main class="main">
+
+      <!-- ---------- 视图 1：开播控制台 ---------- -->
+      <section class="view active" id="view-console">
+        <div class="console-grid">
+
+          <!-- 左列：资产 -->
+          <div class="col-left">
+            <div class="card pad">
+              <div class="card-head">
+                <h3>数字人形象</h3>
+                <span class="pill ok">已就绪</span>
+              </div>
+              <div class="avatar-thumb">
+                <img src="assets/host.svg" alt="数字人形象" />
+                <div class="thumb-badge"><i></i> 720×1280 · 25fps</div>
+                <div class="thumb-play" id="btnThumbPlay" title="预览形象">
+                  <svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>
+                </div>
+              </div>
+              <div class="avatar-name">
+                <div>
+                  <b>小云</b>
+                  <p>文创好物 · 半身坐播</p>
+                </div>
+                <button class="mini-btn" data-goto="avatar">更换</button>
+              </div>
+              <div class="meta-row">
+                <span>MuseTalk</span><span>·</span><span>演示形象</span><span>·</span><span>本地预览</span>
+              </div>
+            </div>
+
+            <div class="card pad">
+              <div class="card-head">
+                <h3>声音</h3>
+                <button class="mini-btn" data-goto="voice">音色库</button>
+              </div>
+              <div class="voice-row">
+                <div class="voice-wave" id="voiceWave">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <div class="voice-info">
+                  <b><span id="voiceName">m01b</span> <span class="tiny" id="voiceBadge">克隆音色</span></b>
+                  <p id="voiceDesc">GPT-SoVITS v2 · 女声 / 温柔</p>
+                </div>
+                <button class="round-btn" id="btnVoicePreview" title="试听">
+                  <svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>
+                </button>
+              </div>
+              <div class="slider-row">
+                <label>语速</label>
+                <input type="range" id="rateRange" min="80" max="120" value="100" />
+                <span class="mono" id="rateVal">1.00×</span>
+              </div>
+              <div class="slider-row">
+                <label>音调</label>
+                <input type="range" id="pitchRange" min="-20" max="20" value="0" />
+                <span class="mono" id="pitchVal">0</span>
+              </div>
+              <div class="chip-line">
+                <span class="chip on">中文</span><span class="chip">粤语</span><span class="chip">英语</span><span class="chip">日语</span><span class="chip">+8</span>
+              </div>
+            </div>
+
+            <div class="card pad grow">
+              <div class="card-head">
+                <h3>话术队列 <em class="ver">v2 长稿</em></h3>
+                <span class="tiny" id="queueProd">二十四节气文创礼盒 · ¥128</span>
+                <label class="switch sm"><input type="checkbox" id="autoLoop" checked /><i></i></label>
+              </div>
+              <ul class="script-list" id="scriptList"></ul>
+              <div class="script-foot">
+                <span class="mono" id="queueMeta">加载话术库…</span>
+                <button class="mini-btn" data-goto="script">管理</button>
+              </div>
+              <div class="queue-stats">
+                <div><span>单轮时长</span><b class="mono" id="loopDur">—</b></div>
+                <div><span>已循环</span><b class="mono" id="loopCount">0</b></div>
+                <div class="tts-cov" id="ttsCov" role="button" tabindex="0">
+                  <span>音色就绪</span><b class="mono" id="ttsCovNum">—</b>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 中列：预览 + 播报 -->
+          <div class="col-center">
+            <div class="preview-head">
+              <div class="live-state" id="liveState"><i></i><span>未开播</span></div>
+              <div class="preview-tools">
+                <span class="mono dim" id="previewRes">720 × 1280 · 9:16</span>
+                <button class="mini-btn" id="btnGrid">安全区</button>
+              </div>
+            </div>
+
+            <div class="stage-wrap">
+              <!-- 手机预览 -->
+              <div class="phone" id="phone">
+                <div class="phone-screen">
+                  <video id="video" poster="assets/host.svg" muted loop playsinline></video>
+                  <div class="screen-shade"></div>
+
+                  <!-- 直播间浮层 -->
+                  <div class="live-ui">
+                    <div class="live-top">
+                      <div class="host-chip">
+                        <img src="assets/host.svg" alt="" />
+                        <div>
+                          <b>小云好物</b>
+                          <span><i class="fire"></i> 本场点赞 <em id="likeTop">0</em></span>
+                        </div>
+                        <button class="follow" id="btnFollow">关注</button>
+                      </div>
+                      <div class="live-top-right">
+                        <span class="viewers"><i></i><em id="viewers">0</em> 在线</span>
+                      </div>
+                    </div>
+
+                    <div class="live-side">
+                      <button class="side-btn like" id="btnLike">
+                        <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.2-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.8-7 9-7 9z"/></svg>
+                        <span class="mono" id="likeCount">0</span>
+                      </button>
+                      <button class="side-btn" id="btnComment">
+                        <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>
+                        <span class="mono" id="commentCount">0</span>
+                      </button>
+                      <button class="side-btn" id="btnShare" title="分享直播间">
+                        <svg viewBox="0 0 24 24"><path d="M14 4l7 8-7 8v-5H5v-6h9z"/></svg>
+                      </button>
+                    </div>
+
+                    <!-- 评论滚动 -->
+                    <div class="danmu-layer" id="danmuLayer"></div>
+
+                    <!-- 字幕 -->
+                    <div class="subtitle" id="subtitle">
+                      <span id="subtitleText">AI 数字人主播 · 画面与声音均由 AI 生成</span>
+                    </div>
+
+                    <div class="ai-mark">AI 生成 · 虚拟主播</div>
+
+                    <!-- 小黄车 -->
+                    <div class="cart-bubble" id="cartBubble">
+                      <span class="cart-num">1</span>
+                      <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                      <b>同款礼盒</b>
+                    </div>
+
+                    <!-- 商品卡浮层 -->
+                    <div class="product-float" id="productFloat">
+                      <div class="pf-img">礼</div>
+                      <div class="pf-info">
+                        <b>二十四节气文创礼盒</b>
+                        <span class="pf-price">¥128 <s>¥199</s></span>
+                        <span class="pf-sold">已售 3,824</span>
+                      </div>
+                      <button class="pf-btn" id="btnBuyNow">抢购</button>
+                    </div>
+                  </div>
+
+                  <div class="safe-area" id="safeArea"></div>
+
+                  <div class="screen-badge" id="screenOff">预览待机 · 未推流</div>
+                </div>
+              </div>
+
+              <!-- 右侧：实时互动 -->
+              <div class="side-panel">
+                <div class="side-tabs">
+                  <button class="on" data-tab="danmu">弹幕</button>
+                  <button data-tab="qa">观众提问</button>
+                  <button data-tab="log">运行日志</button>
+                </div>
+
+                <div class="side-body">
+                  <div class="tab-pane active" id="pane-danmu">
+                    <div class="feed" id="feedDanmu">
+                      <div class="feed-empty">
+                        <div class="empty-ico">
+                          <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>
+                        </div>
+                        <b>弹幕通道待接入</b>
+                        <p>开播后自动连接抖音 / 视频号 / 小红书</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tab-pane" id="pane-qa">
+                    <div class="qa-head">
+                      <span class="mono dim">知识库命中 → 话术改写 → 语音播报</span>
+                    </div>
+                    <div class="feed" id="feedQa">
+                      <div class="feed-empty">点击下方按钮模拟观众提问</div>
+                    </div>
+                    <div class="qa-chips">
+                      <button class="chip q" data-q="这个多少钱">多少钱</button>
+                      <button class="chip q" data-q="多久发货">多久发货</button>
+                      <button class="chip q" data-q="什么材质的">什么材质</button>
+                      <button class="chip q" data-q="可以退吗">能退吗</button>
+                    </div>
+                  </div>
+                  <div class="tab-pane" id="pane-log">
+                    <pre class="log" id="logBox"></pre>
+                  </div>
+                </div>
+
+                <div class="side-stats">
+                  <div><span>在线</span><b class="mono" id="statOnline">0</b></div>
+                  <div><span>点赞</span><b class="mono" id="statLike">0</b></div>
+                  <div><span>成交</span><b class="mono" id="statGmv">¥0</b></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 播报控制 -->
+            <div class="broadcast card">
+              <div class="bc-head">
+                <div class="bc-title">
+                  <h3>实时播报</h3>
+                  <span class="hint">文案 → 流式 TTS → 口型驱动 → 推流</span>
+                </div>
+                <div class="bc-actions">
+                  <button class="mini-btn" id="btnFillDemo">填入示例</button>
+                  <button class="btn ghost" id="btnGenLips" title="后台生成新的口型片段（约 40~60 秒）">
+                    <svg viewBox="0 0 24 24"><path d="M4 12h4l2-5 3 10 2-5h5"/></svg>生成口型
+                  </button>
+                  <button class="btn primary" id="btnBroadcast">
+                    <svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>立即播报
+                  </button>
+                </div>
+              </div>
+              <textarea id="bcText" rows="2" placeholder="输入要播报的文案，回车立即播报…">欢迎来到直播间，今天推荐这款二十四节气文创礼盒，做工精致，送人特别有面子，喜欢的抓紧下单。</textarea>
+              <div class="job-row" id="jobRow">
+                <span class="job-stage" id="jobStage">排队中</span>
+                <div class="job-bar"><i id="jobBar"></i></div>
+                <span class="mono dim" id="jobEta">—</span>
+                <button class="mini-btn" id="btnJobPlay" style="display:none">播放</button>
+              </div>
+              <div class="bc-foot">
+                <div class="bc-flags">
+                  <span class="flag" id="flagTTS">语音检测中…</span>
+                  <span class="flag" id="flagMouth">口型 25fps</span>
+                  <span class="flag" id="flagAudit">合规检测</span>
+                </div>
+                <span class="mono dim" id="bcMeta">预计 11.6 秒 · 83 字</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右列：开播设置 -->
+          <aside class="col-right">
+            <div class="settings-scroll">
+            <div class="card pad">
+              <div class="card-head"><h3>开播平台</h3><span class="tiny mono" id="platCount">3 / 10</span></div>
+              <div class="plat-grid" id="platGrid"></div>
+              <div class="divider"></div>
+              <div class="field">
+                <label>推流方式</label>
+                <div class="segmented" id="streamMode">
+                  <button class="on" data-v="partner">直播伴侣</button>
+                  <button data-v="vcam">虚拟摄像头</button>
+                  <button data-v="rtmp">RTMP</button>
+                </div>
+                <p class="field-note" id="streamNote">自动唤起抖音直播伴侣 · 窗口采集 720×1280</p>
+              </div>
+            </div>
+
+            <div class="card pad">
+              <div class="card-head"><h3>画面与推流</h3></div>
+              <div class="field-row">
+                <div class="field">
+                  <label>分辨率</label>
+                  <select id="selRes"><option>1080 × 1920</option><option selected>720 × 1280</option><option>540 × 960</option></select>
+                </div>
+                <div class="field">
+                  <label>帧率</label>
+                  <select id="selFps"><option>30 fps</option><option selected>25 fps</option><option>20 fps</option></select>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label>码率</label>
+                  <select id="selBitrate"><option>8 Mbps</option><option selected>4 Mbps</option><option>2 Mbps</option></select>
+                </div>
+                <div class="field">
+                  <label>应用场景</label>
+                  <select><option selected>好物推荐</option><option>知识分享</option><option>本地生活</option></select>
+                </div>
+              </div>
+              <div class="psu-row">
+                <div class="psu"><span>推流帧率</span><b class="mono" id="psuFps">0</b></div>
+                <div class="psu"><span>码率</span><b class="mono" id="psuBit">0</b></div>
+                <div class="psu"><span>丢帧</span><b class="mono" id="psuDrop">0.0%</b></div>
+              </div>
+            </div>
+
+            <div class="card pad interactive">
+              <div class="card-head"><h3>互动策略</h3></div>
+              <label class="switch-row">
+                <div><b>弹幕自动回复</b><span>命中知识库后自动播报</span></div>
+                <span class="switch"><input type="checkbox" id="swReply" checked /><i></i></span>
+              </label>
+              <label class="switch-row">
+                <div><b>违规词实时拦截</b><span>敏感词替换为安全话术</span></div>
+                <span class="switch"><input type="checkbox" id="swAudit" checked /><i></i></span>
+              </label>
+              <label class="switch-row">
+                <div><b>冷场兜底话术</b><span>15 秒无互动自动暖场</span></div>
+                <span class="switch"><input type="checkbox" id="swIdle" checked /><i></i></span>
+              </label>
+              <div class="divider"></div>
+              <div class="goods-pick">
+                <div class="gp-img">礼</div>
+                <div class="gp-info">
+                  <b>二十四节气文创礼盒</b>
+                  <span>小黄车 1 号位 · 佣金 18%</span>
+                </div>
+                <button class="mini-btn" data-goto="goods">换品</button>
+              </div>
+              <div class="inter-stats">
+                <div><span>今日自动回复</span><b class="mono">1,284</b></div>
+                <div><span>违规拦截</span><b class="mono">12</b></div>
+                <div><span>平均响应</span><b class="mono">0.8s</b></div>
+              </div>
+            </div>
+
+            </div>
+            <div class="card pad live-cta">
+              <button class="btn live" id="btnLive">
+                <span class="live-dot"></span>
+                <span id="btnLiveText">开始直播</span>
+              </button>
+              <div class="cta-sub">
+                <span id="ctaSub">3 个平台 · 预计 1 路 GPU</span>
+                <button class="mini-btn danger" id="btnStop" style="display:none">紧急停止</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ---------- 视图 2：数字人模特 ---------- -->
+      <section class="view" id="view-avatar">
+        <div class="page-head">
+          <div><h2>数字人模特</h2><p>形象资产决定效果上限。上传 3～5 分钟正面半身素材，自动训练口型驱动模型。</p></div>
+          <div style="display:flex;gap:8px">
+            <input type="file" id="fileModel" accept="video/*" hidden />
+            <button class="btn primary" id="btnUploadModel">上传新素材</button>
+          </div>
+        </div>
+        <div class="model-grid" id="modelGrid"></div>
+        <div class="two-col">
+          <div class="card pad">
+            <div class="card-head"><h3>素材规范</h3><span class="tiny">不达标会显著降低口型质量</span></div>
+            <table class="table">
+              <thead><tr><th>项目</th><th>要求</th><th>当前素材</th></tr></thead>
+              <tbody>
+                <tr><td>机位</td><td>正面平视，肩部以上完整入镜</td><td class="ok">通过</td></tr>
+                <tr><td>时长</td><td>≥ 3 分钟，含自然眨眼</td><td class="ok">14 秒（切片复用）</td></tr>
+                <tr><td>背景</td><td>纯绿幕 <span class="mono">#4CAF2C</span></td><td class="ok">通过</td></tr>
+                <tr><td>分辨率</td><td>≥ 720 × 1280 / 25fps</td><td class="ok">720 × 1280</td></tr>
+                <tr><td>光线</td><td>均匀，无侧逆光</td><td class="warn">偏暖，已校色</td></tr>
+                <tr><td>授权</td><td>肖像权 + 声音授权书</td><td class="warn">待上传</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card pad">
+            <div class="card-head"><h3>训练流水线</h3><span class="tiny mono">MuseTalk + GPT-SoVITS</span></div>
+            <ol class="steps">
+              <li class="done"><b>素材抽帧</b><span>25fps · 人脸框缓存 · landmarks.npy</span></li>
+              <li class="done"><b>口型训练</b><span>UNet + 音频特征，约 6 小时 / 4090</span></li>
+              <li class="done"><b>音色微调</b><span>70 段参考音频，s2 20 epoch</span></li>
+              <li class="active"><b>试播验收</b><span>口型偏移 42ms，通过阈值 100ms</span></li>
+              <li><b>上线开播</b><span>生成切片库，供实时循环</span></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- 视图 3：声音工坊 ---------- -->
+      <section class="view" id="view-voice">
+        <div class="page-head">
+          <div><h2>声音工坊</h2><p>30 秒～3 分钟干净人声即可克隆音色；支持中英日韩等 14 种语言播报。</p></div>
+          <div style="display:flex;gap:8px">
+            <input type="file" id="fileVoice" accept="audio/*" hidden />
+            <button class="btn primary" id="btnClone">开始克隆</button>
+          </div>
+        </div>
+        <div class="voice-grid" id="voiceGrid"></div>
+        <div class="two-col">
+          <div class="card pad">
+            <div class="card-head"><h3>克隆流程</h3><span class="tiny">全程本地推理，音频不出本机</span></div>
+            <div class="clone-box">
+              <div class="clone-drop">
+                <svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 17v3h16v-3"/></svg>
+                <b>上传参考音频</b>
+                <span>wav / m4a，建议 30 秒以上，底噪 &lt; -45dB</span>
+              </div>
+              <div class="clone-progress" id="cloneProgress">
+                <div class="cp-row"><span>降噪与静音裁剪</span><b class="mono">—</b></div>
+                <div class="cp-row"><span>本地 ASR 生成逐字稿</span><b class="mono">—</b></div>
+                <div class="cp-row"><span>GPT-SoVITS 微调</span><b class="mono">—</b></div>
+                <div class="cp-row"><span>回读自检 CER</span><b class="mono">—</b></div>
+                <div class="cp-bar"><i id="cloneBar"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="card pad">
+            <div class="card-head"><h3>多语言支持</h3><span class="tiny">同一音色跨语种播报</span></div>
+            <div class="lang-grid">
+              <span class="lang on" data-lang="中文">中文</span><span class="lang on" data-lang="英语">英语</span><span class="lang" data-lang="粤语">粤语</span><span class="lang" data-lang="日语">日语</span>
+              <span class="lang" data-lang="韩语">韩语</span><span class="lang" data-lang="俄语">俄语</span><span class="lang" data-lang="法语">法语</span><span class="lang" data-lang="德语">德语</span>
+              <span class="lang" data-lang="西班牙语">西班牙语</span><span class="lang" data-lang="葡萄牙语">葡萄牙语</span><span class="lang" data-lang="泰语">泰语</span><span class="lang" data-lang="越南语">越南语</span>
+              <span class="lang" data-lang="阿拉伯语">阿拉伯语</span><span class="lang" data-lang="印尼语">印尼语</span>
+            </div>
+            <p class="field-note" style="margin-top:10px">当前本地克隆音色（m01b）仅支持中文；其余语种需另训模型，界面保留但不参与合成。</p>
+            <div class="divider"></div>
+            <div class="field">
+              <label>文本规范化</label>
+              <div class="norm-demo">
+                <div><span>输入</span><code>今天到手价¥128.8，满2件减20</code></div>
+                <div><span>朗读</span><code>今天到手价一百二十八块八，满两件减二十</code></div>
+              </div>
+              <p class="field-note">金额、日期、多音字走规则库 + 人工标音，避免价格读错造成直播事故。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card pad quality">
+          <div class="card-head"><h3>合成质量自检</h3><span class="tiny">每次合成本地回读，不合格自动换种子重试</span></div>
+          <div class="quality-grid">
+            <div class="q-item">
+              <div class="q-top"><span>回读字错率 CER</span><b class="mono ok">0.094</b></div>
+              <div class="q-bar"><i style="width:24%"></i></div>
+              <p>阈值 0.12，连续 3 次超限触发重合成</p>
+            </div>
+            <div class="q-item">
+              <div class="q-top"><span>频谱重心</span><b class="mono ok">1736 Hz</b></div>
+              <div class="q-bar"><i style="width:86%"></i></div>
+              <p>参考音 1728 Hz，已应用人声提亮 EQ 链</p>
+            </div>
+            <div class="q-item">
+              <div class="q-top"><span>与参考音相似度</span><b class="mono ok">0.92</b></div>
+              <div class="q-bar"><i style="width:92%"></i></div>
+              <p>基于说话人嵌入余弦距离</p>
+            </div>
+            <div class="q-item">
+              <div class="q-top"><span>单句合成耗时</span><b class="mono" id="qLatency">—</b></div>
+              <div class="q-bar"><i style="width:38%"></i></div>
+              <p>RTF 0.36，可支撑实时直播</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- 视图 4：话术库 ---------- -->
+      <section class="view" id="view-script">
+        <div class="page-head">
+          <div><h2>话术库</h2><p>按段落切分、无限循环，支持单段重播与冷场兜底。</p></div>
+          <button class="btn primary" id="btnNewScript">新建话术</button>
+        </div>
+        <div class="card">
+          <table class="table big">
+            <colgroup><col style="width:60px"><col style="width:42%"><col style="width:110px"><col style="width:120px"><col style="width:120px"><col style="width:120px"></colgroup>
+            <thead><tr><th>序号</th><th>段落</th><th>字数</th><th>预计时长</th><th>状态</th><th></th></tr></thead>
+            <tbody id="scriptTable"></tbody>
+          </table>
+        </div>
+        <div class="two-col three">
+          <div class="card pad">
+            <div class="card-head"><h3>播放调度</h3></div>
+            <label class="switch-row"><div><b>无限循环</b><span>单轮 24 段播完，自动进入下一轮</span></div><span class="switch"><input type="checkbox" id="swLoop" checked /><i></i></span></label>
+            <label class="switch-row"><div><b>变体轮换</b><span>同一卖点每轮换一版，避免整段重复</span></div><span class="switch"><input type="checkbox" id="swVariant" checked /><i></i></span></label>
+            <label class="switch-row"><div><b>动态段填充</b><span>时间 / 余量 / 在线人数实时播报</span></div><span class="switch"><input type="checkbox" id="swDynamic" checked /><i></i></span></label>
+          </div>
+          <div class="card pad">
+            <div class="card-head"><h3>合规提示</h3></div>
+            <p class="note-p">平台对「最低价」「全网第一」「绝对有效」类表述判罚严格。播报前会做一次替换，命中记录写入日志。</p>
+            <div class="chip-line">
+              <span class="chip danger">最低价</span><span class="chip danger">全网第一</span><span class="chip danger">绝对</span><span class="chip danger">包治</span><span class="chip danger">最便宜</span>
+            </div>
+          </div>
+          <div class="card pad">
+            <div class="card-head"><h3>话术变量</h3><span class="tiny">播报前自动填充</span></div>
+            <div class="norm-demo">
+              <div><span>价格</span><code>{{price}} → 一百二十八</code></div>
+              <div><span>商品</span><code>{{product}} → 节气礼盒</code></div>
+              <div><span>库存</span><code>{{stock}} → 三十</code></div>
+            </div>
+            <p class="field-note" style="margin-top:8px">变量缺失时回退到兜底文案，避免念出花括号。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- 视图 5：知识库 ---------- -->
+      <section class="view" id="view-kb">
+        <div class="page-head">
+          <div><h2>知识库</h2><p>商品资料切片向量化，弹幕提问先检索再改写，避免数字人乱答。</p></div>
+          <div style="display:flex;gap:8px">
+            <input type="file" id="fileDoc" accept=".md,.txt,.pdf,.docx" hidden />
+            <button class="btn primary" id="btnImportDoc">导入文档</button>
+          </div>
+        </div>
+        <div class="kb-grid">
+          <div class="card">
+            <div class="card-head pad-x"><h3>文档</h3><span class="tiny mono" id="kbMeta">4 篇 · 26 切片</span></div>
+            <ul class="doc-list" id="docList"></ul>
+          </div>
+          <div class="card pad">
+            <div class="card-head"><h3>检索测试</h3><span class="tiny">Top-3 命中</span></div>
+            <div class="kb-search">
+              <input id="kbQuery" placeholder="输入观众问题，例如：多久发货？" />
+              <button class="btn primary sm" id="btnKbSearch">检索</button>
+            </div>
+            <div class="kb-results" id="kbResults">
+              <div class="feed-empty">输入问题后展示召回切片与置信度</div>
+            </div>
+            <div class="kb-trace">
+              <span>查询改写</span><i>→</i><span>向量化 384d</span><i>→</i><span>召回 5</span><i>→</i><span>重排 3</span><i>→</i><span>生成 0.8s</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card pad">
+            <div class="card-head"><h3>召回配置</h3><span class="tiny">影响回答准确率与延迟</span></div>
+            <div class="kb-config three">
+              <div class="field">
+                <label>切片长度</label>
+                <select><option>256 tokens</option><option selected>384 tokens</option><option>512 tokens</option></select>
+              </div>
+              <div class="field">
+                <label>召回数量 Top-K</label>
+                <select><option>3</option><option selected>5</option><option>8</option></select>
+              </div>
+              <div class="field">
+                <label>相似度阈值</label>
+                <div class="slider-row"><input type="range" min="40" max="90" value="62" /><span class="mono">0.62</span></div>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="chip-line" style="margin-top:0">
+              <span class="chip on">向量检索</span>
+              <span class="chip on">关键词加权</span>
+              <span class="chip on">重排</span>
+              <span class="chip">同义扩展</span>
+            </div>
+            <p class="field-note" style="margin-top:8px">未达到阈值时走兜底话术，不硬答；命中结果写入右侧日志。</p>
+          </div>
+
+          <div class="card pad">
+            <div class="card-head"><h3>命中日志</h3><span class="tiny mono">最近 5 条</span></div>
+            <table class="table">
+              <thead><tr><th>时间</th><th>观众问题</th><th>命中文档</th><th>置信度</th></tr></thead>
+              <tbody>
+                <tr><td class="mono dim">14:32:07</td><td>多久发货</td><td>发货与物流.md</td><td class="mono ok">87.5%</td></tr>
+                <tr><td class="mono dim">14:31:52</td><td>这个多少钱</td><td>商品详情.md</td><td class="mono ok">81.7%</td></tr>
+                <tr><td class="mono dim">14:30:19</td><td>能退吗</td><td>售后政策.md</td><td class="mono ok">92.4%</td></tr>
+                <tr><td class="mono dim">14:29:44</td><td>是真人吗</td><td>合规说明.md</td><td class="mono ok">95.1%</td></tr>
+                <tr><td class="mono dim">14:28:03</td><td>送人合适吗</td><td>商品详情.md</td><td class="mono">76.8%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- 视图 6：商品橱窗 ---------- -->
+      <section class="view" id="view-goods">
+        <div class="page-head">
+          <div><h2>商品橱窗</h2><p>小黄车商品与话术绑定，讲解时自动弹出商品卡。</p></div>
+          <button class="btn primary" id="btnImportGoods">导入商品</button>
+        </div>
+        <div class="goods-grid" id="goodsGrid"></div>
+        <div class="card pad">
+          <div class="card-head"><h3>讲解绑定</h3><span class="tiny">商品 → 话术段 → 弹窗时机</span></div>
+          <table class="table">
+            <colgroup><col style="width:30%"><col style="width:12%"><col style="width:24%"><col style="width:24%"><col style="width:10%"></colgroup>
+            <thead><tr><th>商品</th><th>小黄车</th><th>绑定话术</th><th>弹窗时机</th><th>状态</th></tr></thead>
+            <tbody>
+              <tr><td>二十四节气文创礼盒</td><td class="mono">1 号位</td><td>价格逼单 / 卖点讲解</td><td>提到「一号链接」自动弹出</td><td class="ok">启用</td></tr>
+              <tr><td>节气书签（赠品）</td><td class="mono">2 号位</td><td>售后承诺</td><td>前 50 单口播时</td><td class="warn">限时</td></tr>
+              <tr><td>棉麻收纳袋</td><td class="mono">3 号位</td><td>—</td><td>—</td><td class="dim">未启用</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ---------- 视图 7：数据分析 ---------- -->
+      <section class="view" id="view-data">
+        <div class="page-head">
+          <div><h2>数据分析</h2><p>近 7 天无人直播数据（模拟数据，用于演示看板）。</p></div>
+          <div class="segmented sm" id="rangeSeg"><button class="on" data-range="7">近 7 天</button><button data-range="30">近 30 天</button><button data-range="live">本场</button></div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><span>场观人次</span><b>124,860</b><i class="up">+18.4%</i></div>
+          <div class="kpi"><span>峰值在线</span><b>1,842</b><i class="up">+9.2%</i></div>
+          <div class="kpi"><span>平均停留</span><b>02:41</b><i class="up">+23s</i></div>
+          <div class="kpi"><span>成交金额</span><b>¥38,420</b><i class="up">+12.6%</i></div>
+          <div class="kpi"><span>点击转化</span><b>4.8%</b><i class="down">-0.3%</i></div>
+        </div>
+        <div class="chart-grid">
+          <div class="card pad">
+            <div class="card-head"><h3>在线人数趋势</h3><span class="tiny mono">近 7 天 · 峰值</span></div>
+            <canvas id="chartLine" height="220"></canvas>
+          </div>
+          <div class="card pad">
+            <div class="card-head"><h3>平台成交分布</h3><span class="tiny mono">GMV</span></div>
+            <canvas id="chartBars" height="220"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <table class="table big">
+            <thead><tr><th>日期</th><th>平台</th><th>场观</th><th>峰值在线</th><th>成交</th><th>转化</th></tr></thead>
+            <tbody>
+              <tr><td>11-16</td><td>抖音</td><td class="mono">42,180</td><td class="mono">1,842</td><td class="mono">¥18,240</td><td class="mono">5.1%</td></tr>
+              <tr><td>11-15</td><td>抖音</td><td class="mono">38,602</td><td class="mono">1,530</td><td class="mono">¥15,860</td><td class="mono">4.6%</td></tr>
+              <tr><td>11-16</td><td>视频号</td><td class="mono">21,340</td><td class="mono">860</td><td class="mono">¥2,980</td><td class="mono">3.2%</td></tr>
+              <tr><td>11-16</td><td>小红书</td><td class="mono">12,096</td><td class="mono">420</td><td class="mono">¥1,340</td><td class="mono">2.8%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ---------- 视图 8：设置 ---------- -->
+      <section class="view" id="view-settings">
+        <div class="page-head"><div><h2>设置</h2><p>推流、守护、合规与本地服务。</p></div></div>
+        <div class="settings-grid">
+          <div class="card pad">
+            <div class="card-head"><h3>守护与告警</h3></div>
+            <label class="switch-row"><div><b>进程守护</b><span>主进程退出后 10 秒自动拉起</span></div><span class="switch"><input type="checkbox" checked /><i></i></span></label>
+            <label class="switch-row"><div><b>断流自动重连</b><span>连续 3 次失败后重启推流</span></div><span class="switch"><input type="checkbox" checked /><i></i></span></label>
+            <label class="switch-row"><div><b>飞书机器人通知</b><span>异常、关播、违规截图推送</span></div><span class="switch"><input type="checkbox" /><i></i></span></label>
+            <label class="switch-row"><div><b>违规截图留存</b><span>本地保留 7 天</span></div><span class="switch"><input type="checkbox" checked /><i></i></span></label>
+          </div>
+          <div class="card pad">
+            <div class="card-head"><h3>本地服务</h3><span class="tiny mono">127.0.0.1</span></div>
+            <div class="svc"><span>本地后端</span><b class="mono dim" id="svcApi">连接中…</b></div>
+            <div class="svc"><span>知识库检索</span><b class="mono dim" id="svcKb">浏览器内</b></div>
+            <div class="svc"><span>语音合成</span><b class="mono dim" id="svcTts">浏览器朗读</b></div>
+            <div class="svc"><span>口型推理</span><b class="mono dim">未接入 · 成片模拟</b></div>
+            <div class="svc"><span>虚拟摄像头</span><b class="mono ok">OBS Virtual Camera</b></div>
+            <div class="svc"><span>推流服务</span><b class="mono dim" id="svcPush">待开播</b></div>
+            <div class="divider"></div>
+            <button class="btn ghost" id="btnAbout2">查看功能对照说明</button>
+          </div>
+          <div class="card pad">
+            <div class="card-head"><h3>合规与标识</h3><span class="tiny">不达标可能被限流</span></div>
+            <label class="switch-row"><div><b>「AI 生成」标识常显</b><span>画面右下角持续显示</span></div><span class="switch"><input type="checkbox" checked /><i></i></span></label>
+            <label class="switch-row"><div><b>形象与声音授权</b><span>肖像授权已上传 · 声音授权待上传</span></div><span class="switch"><input type="checkbox" /><i></i></span></label>
+            <label class="switch-row"><div><b>平台 AI 直播报备</b><span>开播前自动检查各平台报备状态</span></div><span class="switch"><input type="checkbox" checked /><i></i></span></label>
+            <div class="field" style="margin-top:6px">
+              <label>标识位置</label>
+              <select><option selected>右下角（推荐）</option><option>顶部居中</option><option>画面内嵌水印</option></select>
+            </div>
+          </div>
+          <div class="card pad">
+            <div class="card-head"><h3>存储与快捷键</h3></div>
+            <div class="svc"><span>成片与切片缓存</span><b class="mono">12.4 GB</b></div>
+            <div class="svc"><span>违规截图留存</span><b class="mono">7 天 · 148 张</b></div>
+            <div class="svc"><span>模型权重占用</span><b class="mono">6.8 GB</b></div>
+            <div class="divider"></div>
+            <div class="svc"><span>一键开播</span><span class="keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>L</kbd></span></div>
+            <div class="svc"><span>紧急停止</span><span class="keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>K</kbd></span></div>
+            <div class="svc" style="border:0"><span>立即播报</span><span class="keys"><kbd>Enter</kbd></span></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- 弹窗 -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="modalTitle">关于本 Demo</h3>
+      <button class="icon-btn" id="modalClose">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script src="app.js?v=4"></script>
+</body>
+</html>
